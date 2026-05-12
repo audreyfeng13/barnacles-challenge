@@ -24,7 +24,7 @@ def generate_masks(filename, crop):
     # Load and crop image
     img_color = cv.imread(filename)
     img_color = img_color[crop[0]:crop[1], crop[2]:crop[3]]
-    img_rgb = cv.cvtColor(img1, cv.COLOR_BGR2RGB)
+    img_rgb = cv.cvtColor(img_color, cv.COLOR_BGR2RGB)
 
 
     # Generate masks
@@ -38,9 +38,3 @@ def generate_masks(filename, crop):
 
     filtered_masks = [m for m in masks if 500 < m['area'] < 8000]
     print(f"sam barnacle count: {len(filtered_masks)} \n")
-
-print("image 1")
-generate_masks('images/img1.png', [455, 1910, 1121, 2526])
-
-print("image 2")
-generate_masks('images/img2.png', [228, 1856, 955, 2585])

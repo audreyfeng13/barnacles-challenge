@@ -52,11 +52,3 @@ def count_barnacles(filename, crop):
     count = len(np.unique(markers)[np.unique(markers) > 1])
     print(f"watershed barnacle count: {count} \n")
     return count
-
-# img1
-print("image 1")
-count_barnacles('images/img1.png', [455, 1910, 1121, 2526])
-
-# img2
-print("image 2")
-count_barnacles('images/img2.png', [228, 1856, 955, 2585])
