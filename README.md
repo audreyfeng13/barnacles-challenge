@@ -1,36 +1,6 @@
 # Barnacles Challenge
 
 ## Overview
-Automated barnacle counting from field images using classical computer vision and deep learning. Built for the DALI Data Challenge.
-
-## Approach
-Tried three methods: 
-1. **Watershed segmentation**: classical CV (OpenCV) approach to separate barnacles and draw masks using LAB colorspace, histogram equalization, and adaptive thresholding to increase robustness across lighting and contrast differences.
-2. **SAM2 automatic segmentation**: used Meta's pretrained SAM 2 to count barnacles directly. 
-3. **SAM2 finetuning**: finetuned SAM2's mask decoder on 2 labeled images with data augmentation, only produced results in terms of IoU.
-Used findContours() to count masks.
-
-## Results
-| Method | img1 (GT: 1701) | img2 (GT: 397) |
-|--------|---------|---------|
-| Watershed | 1569 (-8%) | 767 (+93%) |
-| SAM2 automatic | 1375 (-19%) | 561 (+41%) |
-| SAM2 finetuned | 61% IoU | — |
-
-## Files
-- `barnacles.ipynb`: main notebook with full thought process and analysis.
-- `count.py`: mask counting using contours (treated as baseline).
-- `watershed.py` — watershed segmentation pipeline
-- `sam.py` — SAM2 automatic mask generation
-- `finetune.py` — SAM2 mask decoder finetuning (requires GPU, run on Google Colab)
-- `images/` — input images and masks
-- 
-
-## Dependencies
-
-# Barnacles Challenge
-
-## Overview
 Automated barnacle counting from field images for the DALI Data Challenge. Given an image of barnacle-covered rocks inside a wire frame, the objective is to automatically. count the barnacles inside the frame to prevent having to count manually. 
 
 ## Approach
